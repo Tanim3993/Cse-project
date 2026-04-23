@@ -1,0 +1,856 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* ============================================
+   AUTHENTICATION PAGES
+   ============================================ */
+.auth-page {
+    display: none;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.auth-page.active {
+    display: flex;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+}
+
+.auth-box {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.auth-box h1 {
+    font-size: 2rem;
+    text-align: center;
+    color: #1e3c72;
+    margin-bottom: 0.5rem;
+}
+
+.auth-box h2 {
+    font-size: 1.5rem;
+    text-align: center;
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.auth-box .form-group {
+    margin-bottom: 1.2rem;
+}
+
+.auth-box .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #1e3c72;
+    font-size: 0.95rem;
+}
+
+.auth-box .form-group input,
+.auth-box .form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+.auth-box .form-group input:focus,
+.auth-box .form-group select:focus {
+    outline: none;
+    border-color: #2a5298;
+    box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+}
+
+.auth-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(42, 82, 152, 0.4);
+}
+
+.auth-toggle {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.auth-toggle a {
+    color: #2a5298;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-toggle a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   DASHBOARD PAGE
+   ============================================ */
+.dashboard-page {
+    display: none;
+}
+
+.dashboard-page.active {
+    display: block;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ============================================
+   SIDEBAR STYLES
+   ============================================ */
+.sidebar {
+    width: 180px;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 1.2rem 0.8rem;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 1rem;
+}
+
+.user-avatar {
+    font-size: 2rem;
+    background: rgba(255, 255, 255, 0.2);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-details {
+    flex: 1;
+    font-size: 0.85rem;
+}
+
+.user-name {
+    font-weight: 600;
+    margin: 0;
+    color: white;
+}
+
+.user-role {
+    margin: 0.2rem 0 0 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.75rem;
+}
+
+.logout-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.sidebar h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.5px;
+    margin-top: 0;
+}
+
+.sidebar nav ul {
+    list-style: none;
+}
+
+.sidebar nav li {
+    margin-bottom: 0.3rem;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 0.5rem 0.7rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.sidebar nav a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+.sidebar nav a.active {
+    background-color: #ff6b6b;
+    color: white;
+}
+
+/* ============================================
+   MAIN CONTENT STYLES
+   ============================================ */
+.content {
+    flex: 1;
+    padding: 1.2rem;
+    overflow-y: auto;
+}
+
+header {
+    margin-bottom: 1.2rem;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: #1e3c72;
+    font-weight: 700;
+}
+
+/* ============================================
+   STATS SECTION
+   ============================================ */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.card {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #2a5298;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card p {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1e3c72;
+}
+
+/* ============================================
+   SECTION VISIBILITY
+   ============================================ */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section h2 {
+    font-size: 1.2rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* ============================================
+   TABLE SECTION
+   ============================================ */
+.table-section {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.2rem;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table thead {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+table th {
+    padding: 0.7rem;
+    text-align: left;
+    font-weight: 600;
+    color: #1e3c72;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table td {
+    padding: 0.6rem 0.7rem;
+    border-bottom: 1px solid #e9ecef;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* ============================================
+   STATUS BADGES
+   ============================================ */
+.status-badge {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-resolved {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+/* ============================================
+   FORM SECTION
+   ============================================ */
+.form-section {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.2rem;
+    max-width: 100%;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: #1e3c72;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2a5298;
+    box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+button {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(42, 82, 152, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.edit-btn {
+    background: #ffc107;
+    color: #000;
+    margin-right: 5px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+}
+
+.edit-btn:hover {
+    background: #e0a800;
+    box-shadow: 0 4px 12px rgba(224, 168, 0, 0.3);
+}
+
+.delete-btn {
+    background: #dc3545;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+}
+
+.delete-btn:hover {
+    background: #c82333;
+    box-shadow: 0 4px 12px rgba(200, 35, 51, 0.3);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ============================================
+   SCROLLBAR STYLES
+   ============================================ */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1rem;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+    }
+
+    .user-info {
+        padding: 0.8rem 0.5rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .sidebar nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .sidebar nav li {
+        margin-bottom: 0;
+    }
+
+    .sidebar nav a {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .content {
+        padding: 1rem;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .table-section {
+        overflow-x: scroll;
+    }
+
+    table th,
+    table td {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .form-section {
+        max-width: 100%;
+    }
+
+    .auth-container {
+        padding: 1rem;
+    }
+
+    .auth-box {
+        padding: 1.5rem;
+    }
+
+    .auth-box h1 {
+        font-size: 1.5rem;
+    }
+
+    .auth-box h2 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+}
+
+/* ============================================
+   DONATIONS SECTION STYLES
+   ============================================ */
+.progress-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e3c72;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background-color: #e9ecef;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2a5298 0%, #1e3c72 100%);
+    width: 0%;
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.analytics-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.analytics-card h3 {
+    font-size: 1.1rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.donation-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.donation-stat:last-child {
+    border-bottom: none;
+}
+
+.donation-stat-label {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.donation-stat-value {
+    color: #1e3c72;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.donation-stat-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+}
+
+.donation-stat-name {
+    min-width: 80px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.donation-stat-progress {
+    flex: 1;
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.donation-stat-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2a5298 0%, #1e3c72 100%);
+    width: 0%;
+}
+
+.donation-stat-amount {
+    min-width: 60px;
+    text-align: right;
+    color: #1e3c72;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   RESPONSIVE DONATION STYLES
+   ============================================ */
+@media (max-width: 768px) {
+    .progress-container {
+        padding: 1rem;
+    }
+
+    .progress-label {
+        font-size: 0.9rem;
+    }
+
+    .progress-bar {
+        height: 25px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .analytics-card {
+        padding: 1rem;
+    }
+
+    .donation-stat {
+        padding: 0.6rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .progress-bar {
+        height: 20px;
+    }
+
+    .progress-fill {
+        font-size: 0.75rem;
+    }
+
+    .donation-stat-label,
+    .donation-stat-name {
+        font-size: 0.85rem;
+    }
+
+    .donation-stat-amount {
+        font-size: 0.9rem;
+    }
+}
+
+    .content {
+        padding: 0.75rem;
+    }
+
+    header h1 {
+        font-size: 1.3rem;
+    }
+
+    .card h3 {
+        font-size: 0.75rem;
+    }
+
+    .card p {
+        font-size: 1.4rem;
+    }
+
+    table th,
+    table td {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .status-badge {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    button {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .auth-container {
+        padding: 0.5rem;
+    }
+
+    .auth-box {
+        padding: 1rem;
+    }
+
+    .auth-box h1 {
+        font-size: 1.2rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .auth-box h2 {
+        font-size: 1rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .auth-box .form-group {
+        margin-bottom: 0.8rem;
+    }
+
+    .auth-btn {
+        padding: 0.7rem;
+        font-size: 0.9rem;
+    }
+
+    .user-info {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+
+    .logout-btn {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }

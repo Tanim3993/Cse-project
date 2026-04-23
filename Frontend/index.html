@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Disaster Relief Management System</title>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="auth-page active">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h1>🚨Disaster Relief Management System</h1>
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                </form>
+                <p class="auth-toggle">Don't have an account? <a href="#" onclick="toggleAuth(event)">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTRATION PAGE -->
+    <div id="registerPage" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h1>🚨 Disaster Relief Management System</h1>
+                <h2>Create Account</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter password (min 6 characters)" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm password" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select required>
+                            <option value="">Select your role</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Coordinator">Coordinator</option>
+                            <option value="Volunteer">Volunteer</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="auth-btn">Register</button>
+                </form>
+                <p class="auth-toggle">Already have an account? <a href="#" onclick="toggleAuth(event)">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboardPage" class="dashboard-page">
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <p class="user-name" id="userName">User Name</p>
+                    <p class="user-role" id="userRole">Role</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+            
+            <h2>DMS Portal</h2>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-section="events">Events</a></li>
+                    <li><a href="#" class="nav-link" data-section="shelters">Shelters</a></li>
+                    <li><a href="#" class="nav-link" data-section="resources">Resources</a></li>
+                    <li><a href="#" class="nav-link" data-section="assignments">Assignments</a></li>
+                    <li><a href="#" class="nav-link" data-section="donations">Donations</a></li>
+                    <li><a href="#" class="nav-link" data-section="requests">Requests</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard" class="section active">
+                <header>
+                    <h1>Disaster Overview</h1>
+                </header>
+
+                <div class="stats">
+                    <div class="card">
+                        <h3>Active Events</h3>
+                        <p>12</p>
+                    </div>
+                    <div class="card">
+                        <h3>Shelters Full</h3>
+                        <p>5</p>
+                    </div>
+                    <div class="card">
+                        <h3>Urgent Requests</h3>
+                        <p>8</p>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <h2>Recent Disaster Events</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Flood</td>
+                                <td>Dhaka</td>
+                                <td>High</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Cyclone</td>
+                                <td>Khulna</td>
+                                <td>Medium</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Earthquake</td>
+                                <td>Chittagong</td>
+                                <td>High</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- EVENTS SECTION -->
+            <section id="events" class="section">
+                <header>
+                    <h1>Disaster Events</h1>
+                </header>
+
+                <div class="table-section">
+                    <h2>All Events</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event ID</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Start Date</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>EVT-001</td>
+                                <td>Flood</td>
+                                <td>Dhaka</td>
+                                <td>2024-03-15</td>
+                                <td>High</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>EVT-002</td>
+                                <td>Cyclone</td>
+                                <td>Khulna</td>
+                                <td>2024-03-18</td>
+                                <td>Medium</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>EVT-003</td>
+                                <td>Earthquake</td>
+                                <td>Chittagong</td>
+                                <td>2024-03-20</td>
+                                <td>High</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>EVT-004</td>
+                                <td>Landslide</td>
+                                <td>Sylhet</td>
+                                <td>2024-03-12</td>
+                                <td>Critical</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-section">
+                    <h2>Report New Event</h2>
+                    <form id="eventForm">
+                        <input type="hidden" id="editEventId">
+                        <div class="form-group">
+                            <label>Event Type:</label>
+                            <select id="eventType" required>
+                                <option value="">Select Type</option>
+                                <option value="Flood">Flood</option>
+                                <option value="Cyclone">Cyclone</option>
+                                <option value="Earthquake">Earthquake</option>
+                                <option value="Landslide">Landslide</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Location:</label>
+                            <input type="text" id="eventLocation" placeholder="Enter location" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Severity:</label>
+                            <select id="eventSeverity" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="statusGroup" style="display: none;">
+                            <label>Status:</label>
+                            <select id="eventStatus">
+                                <option value="Active">Active</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="eventSubmitBtn">Report Event</button>
+                            <button type="button" id="cancelEditBtn" style="display: none; background: #6c757d;" onclick="resetEventForm()">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SHELTERS SECTION -->
+            <section id="shelters" class="section">
+                <header>
+                    <h1>Evacuation Shelters</h1>
+                </header>
+
+                <div class="stats">
+                    <div class="card">
+                        <h3>Total Shelters</h3>
+                        <p>28</p>
+                    </div>
+                    <div class="card">
+                        <h3>Occupancy Rate</h3>
+                        <p>78%</p>
+                    </div>
+                    <div class="card">
+                        <h3>Available Beds</h3>
+                        <p>1,245</p>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <h2>Shelter Status</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Shelter Name</th>
+                                <th>Location</th>
+                                <th>Capacity</th>
+                                <th>Current Occupancy</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dhaka Primary Shelter</td>
+                                <td>Dhaka</td>
+                                <td>500</td>
+                                <td>475</td>
+                                <td><span class="status-badge status-active">Full</span></td>
+                            </tr>
+                            <tr>
+                                <td>Khulna Community Center</td>
+                                <td>Khulna</td>
+                                <td>400</td>
+                                <td>320</td>
+                                <td><span class="status-badge status-pending">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>Chittagong High School</td>
+                                <td>Chittagong</td>
+                                <td>600</td>
+                                <td>480</td>
+                                <td><span class="status-badge status-pending">Available</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-section">
+                    <h2>Update Shelter Capacity</h2>
+                    <form id="shelterForm">
+                        <input type="hidden" id="editShelterId">
+                        <div class="form-group">
+                            <label>Shelter Name:</label>
+                            <input type="text" id="shelterName" placeholder="Enter shelter name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location:</label>
+                            <input type="text" id="shelterLocation" placeholder="Enter location" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Capacity:</label>
+                            <input type="number" id="shelterCapacity" placeholder="Total capacity" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Current Occupancy:</label>
+                            <input type="number" id="shelterOccupancy" placeholder="Current count" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Assigned Event:</label>
+                            <select id="shelterEventId" required>
+                                <option value="">Select Event</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="shelterSubmitBtn">Update Status</button>
+                            <button type="button" id="cancelShelterEditBtn" style="display: none; background: #6c757d;" onclick="resetShelterForm()">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- RESOURCES SECTION -->
+            <section id="resources" class="section">
+                <header>
+                    <h1>Relief Resources</h1>
+                </header>
+
+                <div class="stats">
+                    <div class="card">
+                        <h3>Total Resources</h3>
+                        <p>4,250</p>
+                    </div>
+                    <div class="card">
+                        <h3>In Transit</h3>
+                        <p>1,840</p>
+                    </div>
+                    <div class="card">
+                        <h3>Distributed</h3>
+                        <p>2,410</p>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <h2>Resource Inventory</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Resource Type</th>
+                                <th>Quantity</th>
+                                <th>Unit</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Medical Supplies</td>
+                                <td>850</td>
+                                <td>Boxes</td>
+                                <td>Dhaka</td>
+                                <td><span class="status-badge status-active">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>Food Packages</td>
+                                <td>2,100</td>
+                                <td>Units</td>
+                                <td>Khulna</td>
+                                <td><span class="status-badge status-pending">In Transit</span></td>
+                            </tr>
+                            <tr>
+                                <td>Blankets</td>
+                                <td>1,300</td>
+                                <td>Units</td>
+                                <td>Chittagong</td>
+                                <td><span class="status-badge status-active">Available</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-section">
+                    <h2>Add New Resource</h2>
+                    <form id="resourceForm">
+                        <input type="hidden" id="editResourceId">
+                        <div class="form-group">
+                            <label>Resource Name:</label>
+                            <input type="text" id="resourceName" placeholder="e.g., Medical Supplies" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category:</label>
+                            <input type="text" id="resourceCategory" placeholder="e.g., Medical" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity:</label>
+                            <input type="number" id="resourceQuantity" placeholder="Enter quantity" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Unit:</label>
+                            <input type="text" id="resourceUnit" placeholder="e.g., Boxes" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="resourceSubmitBtn">Add Resource</button>
+                            <button type="button" id="cancelResourceEditBtn" style="display: none; background: #6c757d;" onclick="resetResourceForm()">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ASSIGNMENTS SECTION -->
+            <section id="assignments" class="section">
+                <header>
+                    <h1>Task Assignments</h1>
+                </header>
+
+                <div class="stats">
+                    <div class="card">
+                        <h3>Total Tasks</h3>
+                        <p>156</p>
+                    </div>
+                    <div class="card">
+                        <h3>In Progress</h3>
+                        <p>62</p>
+                    </div>
+                    <div class="card">
+                        <h3>Completed</h3>
+                        <p>94</p>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <h2>Current Assignments</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task ID</th>
+                                <th>Description</th>
+                                <th>Assigned To</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TSK-001</td>
+                                <td>Supply distribution at Dhaka shelter</td>
+                                <td>Team A</td>
+                                <td>High</td>
+                                <td><span class="status-badge status-active">In Progress</span></td>
+                            </tr>
+                            <tr>
+                                <td>TSK-002</td>
+                                <td>Medical assistance in Khulna</td>
+                                <td>Team B</td>
+                                <td>Critical</td>
+                                <td><span class="status-badge status-active">In Progress</span></td>
+                            </tr>
+                            <tr>
+                                <td>TSK-003</td>
+                                <td>Assessment at Chittagong zone</td>
+                                <td>Team C</td>
+                                <td>Medium</td>
+                                <td><span class="status-badge status-resolved">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-section">
+                    <h2>Create New Assignment</h2>
+                    <form id="assignmentForm">
+                        <input type="hidden" id="editAssignmentId">
+                        <div class="form-group">
+                            <label>Task Description:</label>
+                            <textarea id="assignDesc" placeholder="Describe the task" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Volunteer:</label>
+                            <select id="assignVolunteerId" required>
+                                <option value="">Select Volunteer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Event:</label>
+                            <select id="assignEventId" required>
+                                <option value="">Select Event</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Shift Date:</label>
+                            <input type="date" id="assignDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Status:</label>
+                            <select id="assignStatus" required>
+                                <option value="Assigned">Assigned</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="assignmentSubmitBtn">Assign Task</button>
+                            <button type="button" id="cancelAssignEditBtn" style="display: none; background: #6c757d;" onclick="resetAssignmentForm()">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- DONATIONS SECTION -->
+            <section id="donations" class="section">
+                <header>
+                    <h1>💝 Donations & Contributions</h1>
+                </header>
+
+                <div class="stats">
+                    <div class="card">
+                        <h3>Total Raised</h3>
+                        <p id="totalDonations">$0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total Donors</h3>
+                        <p id="totalDonors">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Average Donation</h3>
+                        <p id="avgDonation">$0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Goal Reached</h3>
+                        <p id="goalPercentage">0%</p>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <h2>Donation Progress</h2>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Goal: $50,000</span>
+                            <span id="progressText">$0 / $50,000</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <h2>Recent Donations</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Donor Name</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donationsTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #999;">No donations yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-section">
+                    <h2>Make a Donation</h2>
+                    <form id="donationForm">
+                        <input type="hidden" id="editDonationId">
+                        <div class="form-group">
+                            <label>Donor:</label>
+                            <select id="donationDonorId" required>
+                                <option value="">Select Donor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Event:</label>
+                            <select id="donationEventId" required>
+                                <option value="">Select Event</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Donation Amount ($)</label>
+                            <input type="number" id="donationAmount" placeholder="Enter amount" min="1" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <select id="donationMethod" required>
+                                <option value="Credit Card">Credit Card</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option value="Mobile Pay">Mobile Pay</option>
+                                <option value="Cash">Cash</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="donationSubmitBtn">Donate Now</button>
+                            <button type="button" id="cancelDonationEditBtn" style="display: none; background: #6c757d;" onclick="resetDonationForm()">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-section">
+                    <h2>Donation Analytics</h2>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>Donation Breakdown</h3>
+                            <div id="donationTypeStats">
+                                <p>No data available</p>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Top Donors</h3>
+                            <div id="topDonorsStats">
+                                <p>No data available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="requests" class="section">
+                <header>
+                    <h1>Relief Requests</h1>
+                </header>
+
+                <div class="stats">
+                    <div class="card">
+                        <h3>Pending Requests</h3>
+                        <p>24</p>
+                    </div>
+                    <div class="card">
+                        <h3>Approved</h3>
+                        <p>112</p>
+                    </div>
+                    <div class="card">
+                        <h3>Fulfilled</h3>
+                        <p>89</p>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <h2>Recent Relief Requests</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Item Type</th>
+                                <th>Quantity</th>
+                                <th>From Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>REQ-001</td>
+                                <td>Food Packages</td>
+                                <td>500</td>
+                                <td>Dhaka Shelter</td>
+                                <td><span class="status-badge status-active">Approved</span></td>
+                            </tr>
+                            <tr>
+                                <td>REQ-002</td>
+                                <td>Medical Kits</td>
+                                <td>100</td>
+                                <td>Khulna Center</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>REQ-003</td>
+                                <td>Blankets</td>
+                                <td>200</td>
+                                <td>Chittagong Camp</td>
+                                <td><span class="status-badge status-resolved">Fulfilled</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-section">
+                    <h2>Submit New Request</h2>
+                    <form id="requestForm">
+                        <input type="hidden" id="editRequestId">
+                        <div class="form-group">
+                            <label>Resource:</label>
+                            <select id="requestResourceId" required>
+                                <option value="">Select Resource</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity:</label>
+                            <input type="number" id="requestQuantity" placeholder="Enter quantity" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Event:</label>
+                            <select id="requestEventId" required>
+                                <option value="">Select Event</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Officer:</label>
+                            <select id="requestOfficerId" required>
+                                <option value="">Select Officer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status:</label>
+                            <select id="requestStatus" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                                <option value="Delivered">Delivered</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="requestSubmitBtn">Submit Request</button>
+                            <button type="button" id="cancelRequestEditBtn" style="display: none; background: #6c757d;" onclick="resetRequestForm()">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
